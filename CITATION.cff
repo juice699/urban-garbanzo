@@ -10,4 +10,5 @@ repository-code: "https://github.com/juice699/urban-garbanzo"
 abstract: >-
   A lifelong amateur investigation, in public and in the public domain, of
   whether pi and the Riemann zeta zeros hide structure. Each chapter keeps its
-  own code and data, and every result rebuilds from this repository alone.
+  own code and data, and every chapter's "Reproduce everything" commands rerun
+  from this repository alone.

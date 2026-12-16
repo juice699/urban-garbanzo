@@ -130,7 +130,9 @@ full-precision zeros. A note saying so sits at the top of
 
 ## Reproduce everything
 
-    cd 02-zeta-rerun                         # from the top of the repo
+Run these from inside this folder (`cd 02-zeta-rerun` from the top of the
+repo):
+
     python rs_coeffs.py > rs_coeffs.h        # Riemann–Siegel correction terms
     gcc -O2 -o rs_zeros rs_zeros.c -lm
     ./rs_zeros 1000 139700 32 > zeros_raw.txt    # ~100 s

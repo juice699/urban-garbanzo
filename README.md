@@ -19,9 +19,11 @@ the test, so anyone can check that it came first. Most anomalies die this way.
 Their deaths are recorded here as carefully as everything else.
 
 These numbers never end, so this project has no last chapter. It stops
-wherever I stop. Everything here, every chapter, script and data file,
-rebuilds from this one repository. It is in the public domain, so whoever
-comes next can pick it up without asking anyone.
+wherever I stop. Every command in each chapter's "Reproduce everything"
+section reruns from this one repository, with nothing to download. (A few of
+chapter 1's inputs were made by scripts it doesn't include; "Where things
+stand" lists them.) It is all in the public domain, so whoever comes next can
+pick it up without asking anyone.
 
 — A. Veritas
 
@@ -29,24 +31,29 @@ comes next can pick it up without asking anyone.
 
 **Before you run anything:**
 - Each chapter's commands run from inside that chapter's folder. Start with
-  `cd 01-pi-lab` or `cd 02-zeta-rerun`. Run from the top of the repo, they'll
-  stop with "file not found".
+  `cd 01-pi-lab` or `cd 02-zeta-rerun`. Run from the top of the repo, they
+  stop with "No such file or directory".
 - The commands say `python`. If your system doesn't have that, type `python3`
   instead. Nothing needs more than Python 3's standard library, plus gcc for
   chapter 2's C program.
-- Chapter 2 computes its zeros with 80-bit `long double` arithmetic. Only an
-  x86-64 machine (an ordinary Intel or AMD PC) rebuilds them exactly. On
-  Apple Silicon or other ARM machines the numbers come out slightly
-  different. The computed zeros are already in `data/`, so you can skip the
-  rebuild.
+- Chapter 2 computes its zeros with 80-bit `long double` arithmetic. The
+  rebuild has only been checked on x86-64 Linux with gcc. Elsewhere,
+  including Windows compilers, Apple Silicon and other ARM machines, the
+  numbers may come out slightly different. The computed zeros are already in
+  `02-zeta-rerun/data/`, so you can skip the rebuild: chapter 2's README says
+  where to start.
+- **Last checked 2026-12-16** on x86-64 Linux with Python 3.15.2, gcc 16.2.1
+  and glibc 2.44. Every command in both chapters reproduced the numbers in
+  its README, and chapter 2's rebuilt zeros matched the committed data byte
+  for byte.
 
 | # | Question | Answer | Status | Folder | Permanent copy |
 |---|---|---|---|---|---|
-| 1 | Can pi's digits work as a cryptographic key? (Sept 2026, Acts I–V) | No. They look random but anyone can compute them. Along the way: a zeta-digit anomaly (p = 0.004) died on fresh data, the zeros' spacing matches random-matrix theory, and the primes were rebuilt from 2,200 zeros. | Closed | [01-pi-lab](01-pi-lab/) | Added after release |
-| 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No (p = 0.25). A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | Added after release |
+| 1 | Can pi's digits work as a cryptographic key? (Sept 2026, Acts I–V) | No. They look random but anyone can compute them. Along the way: a zeta-digit anomaly (p = 0.004 as reported; see erratum) died on fresh data, the zeros' spacing matches random-matrix theory, and the primes were rebuilt from 2,200 zeros. | Closed | [01-pi-lab](01-pi-lab/) | Added after release |
+| 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | Added after release |
 
-Each chapter's README tells its part of the story, ends with "Reproduce
-everything", and explains each file in `data/`. Chapter 1's README begins with
+Each chapter's README tells its part of the story, has a "Reproduce
+everything" section, and explains each file in `data/`. Chapter 1's README begins with
 an erratum added in December 2026.
 
 ## Where things stand
@@ -54,11 +61,16 @@ an erratum added in December 2026.
 *As of 2026-12-16.*
 
 **Known so far:**
-- The hex digits of the zeta zeros' fractional parts pass every test tried
-  here, through the first 200,000 zeros.
+- No departure from randomness in the digits of the zeros has survived a
+  retest on fresh data, through the first 200,000 zeros. Two apparent
+  failures did not replicate: chi-square p = 0.004 on zeros 1–300 (as
+  reported in chapter 1; see its erratum), and runs p = 0.0098 on zeros
+  2,201–100,000.
 - The zeros' spacing follows the GUE curve of random-matrix theory, and the
   fit tightens with more zeros.
-- One faint lean remains. The share of zeros with {16γ} in [¼, ¾) was
+- One faint lean remains. Write γ for a zero's height (its imaginary part)
+  and {16γ} for the fractional part of 16 × γ. The share of zeros with {16γ}
+  in [¼, ¾) was
   50.67% for zeros 2,201–100,000, then 50.21% for zeros 100,001–200,000.
   Both lean the same way, but the second isn't significant. A much smaller
   real effect isn't ruled out. Chapter 2, Act VII has the details.
@@ -74,10 +86,13 @@ an erratum added in December 2026.
    covers 3 of its 15 tests, and this is the natural next one.
 3. **Animate ψ(x) sharpening, zero by zero,** from a smooth ramp into the
    prime staircase. Chapter 1's `explicit_formula.py` already has the math.
-4. **Close a known gap.** Nothing here regenerates zeros 1–649. Chapter 2's
-   program starts at height t = 1,000, and chapter 1 computed its zeros with
-   mpmath but doesn't include the script. This one line does it in a few
-   minutes (`pip install mpmath` first):
+4. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
+   two of its inputs: its 36-digit zeros (computed with mpmath) with the hex
+   digits taken from them, and its 50,000 hex digits of pi (a Machin-formula
+   computation; `bbp.py` can spot-check any of them). Nothing here
+   regenerates zeros 1–649, because chapter 2's program starts at height
+   t = 1,000. This one line does, in a few minutes (`pip install mpmath`
+   first):
 
        python3 -c "import mpmath; mpmath.mp.dps = 40; [print(n, mpmath.zetazero(n).imag) for n in range(1, 650)]"
 
@@ -88,14 +103,16 @@ here to accept changes, and that's fine: a fork is a continuation.
 
 To keep the record trustworthy:
 - **Give each new chapter its own folder** (`03-short-name/`), with its own
-  code, its own data, and a README that ends in "Reproduce everything".
+  code, its own data, and a README with a "Reproduce everything" section.
   Copy files from earlier chapters rather than sharing them, so later changes
   can never alter an old result.
 - **Stick to the standard library where you can.** Anything that needs a
   download to run will eventually stop running.
 - **Pre-register.** When something looks unusual, commit the prediction and
-  the threshold, then test it on data it has never seen. If you looked at
-  many groups before finding it, say so.
+  the threshold and push it to a public repository before you test it on
+  data it has never seen. A commit's date on your own machine proves
+  nothing; the public push time is the evidence. If you looked at many
+  groups before finding it, say so.
 - **Freeze a chapter when its question is answered.** Never edit a frozen
   chapter's code or data. If it has a mistake, add a dated erratum note at
   the top of its README, as chapter 1 does.
@@ -108,15 +125,19 @@ To keep the record trustworthy:
 any purpose, without asking and without giving credit.
 
 **Copies kept outside this repository:**
-- Each closed chapter has a GitHub release with a .zip of the chapter as it
-  stood. Chapter 1's release also holds the original file from
-  September 7, 2026.
+- Each closed chapter has a GitHub release with a .zip of the repository as
+  it stood when that chapter closed. Chapter 1's release also holds the
+  original file from September 7, 2026.
 - Zenodo, run by CERN, keeps a permanent copy of each release under a
   citable DOI.
 - Software Heritage preserves the code itself.
 
-If GitHub ever goes away, look for "pi-lab" and "A. Veritas" in those
-archives.
+If GitHub ever goes away, search Zenodo for "pi-lab" or "A. Veritas". At
+[Software Heritage](https://archive.softwareheritage.org), look the code up by
+its old address:
+[https://github.com/juice699/urban-garbanzo](https://github.com/juice699/urban-garbanzo)
+and, for the original,
+[https://github.com/juice699/shiny-octo-succotash](https://github.com/juice699/shiny-octo-succotash).
 
 ## About the name
 
