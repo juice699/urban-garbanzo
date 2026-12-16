@@ -33,15 +33,22 @@ pick it up without asking anyone.
 - Each chapter's commands run from inside that chapter's folder. Start with
   `cd 01-pi-lab` or `cd 02-zeta-rerun`. Run from the top of the repo, they
   stop with "No such file or directory".
-- The commands say `python`. If your system doesn't have that, type `python3`
-  instead. Nothing needs more than Python 3's standard library, plus gcc for
-  chapter 2's C program.
+- The scripts need **Python 3.9 or newer**, with nothing beyond its standard
+  library, plus gcc for chapter 2's C program. The commands say `python`. If
+  your system doesn't have that, or if `python --version` reports 2.x, type
+  `python3` instead.
 - Chapter 2 computes its zeros with 80-bit `long double` arithmetic. The
   rebuild has only been checked on x86-64 Linux with gcc. Elsewhere,
   including Windows compilers, Apple Silicon and other ARM machines, the
   numbers may come out slightly different. The computed zeros are already in
   `02-zeta-rerun/data/`, so you can skip the rebuild: chapter 2's README says
   where to start.
+- Chapter 2's rebuild overwrites files that are already committed:
+  `rs_coeffs.h` and the files in `02-zeta-rerun/data/`. If it stops partway
+  (for example, without a working `python` its first command leaves
+  `rs_coeffs.h` empty), or if your machine produces different numbers, run
+  `git checkout -- .` inside `02-zeta-rerun` to restore the committed
+  versions.
 - **Last checked 2026-12-16** on x86-64 Linux with Python 3.15.2, gcc 16.2.1
   and glibc 2.44. Every command in both chapters reproduced the numbers in
   its README, and chapter 2's rebuilt zeros matched the committed data byte
@@ -56,8 +63,10 @@ All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
 
 Each chapter's README tells its part of the story, has a "Reproduce
-everything" section, and explains each file in `data/`. Chapter 1's README begins with
-an erratum added in December 2026.
+everything" section, and explains each file in `data/`. Chapter 1's README
+begins with an erratum added in December 2026. Inside chapter 2, "pi-lab"
+means chapter 1: that was the original repository's name, before the whole
+project took it.
 
 ## Where things stand
 
@@ -94,10 +103,14 @@ an erratum added in December 2026.
    digits taken from them, and its 50,000 hex digits of pi (a Machin-formula
    computation; `bbp.py` can spot-check any of them). Nothing here
    regenerates zeros 1–649, because chapter 2's program starts at height
-   t = 1,000. This one line does, in a few minutes (`pip install mpmath`
-   first):
+   t = 1,000. This one line does, in a few minutes:
 
        python3 -c "import mpmath; mpmath.mp.dps = 40; [print(n, mpmath.zetazero(n).imag) for n in range(1, 650)]"
+
+   Install mpmath first with `pip install mpmath`. If your system refuses
+   (many Linux distributions do), make a private environment instead:
+   `python3 -m venv venv && venv/bin/pip install mpmath`, then run the line
+   with `venv/bin/python` in place of `python3`.
 
 ## How to continue
 
