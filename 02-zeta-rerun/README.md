@@ -1,12 +1,12 @@
-# urban-garbanzo: pi-lab, part 2
+# Chapter 2: pi-lab, part 2
 
 **The zeta-digit anomaly, retested on 197,800 zeros it had never seen. It's
 definitively boring, and a second anomaly turned up and died along the way.**
 
-The original [pi-lab](https://github.com/juice699/shiny-octo-succotash) (now
-archived) ended Act III with an open thread. A chi-square anomaly in the hex
+[Chapter 1](../01-pi-lab/) (pi-lab, the original) ended Act III with an open
+thread. A chi-square anomaly in the hex
 digits of the Riemann zeta zeros (p = 0.004 on the first 300 zeros) had already
-died on 1,900 fresh zeros (p = 0.20). The README asked for a rerun at 100,000
+died on 1,900 fresh zeros (p = 0.20). Its README asked for a rerun at 100,000
 zeros to take it "from 'unremarkable' to 'definitively boring' — or not." This
 is that rerun.
 
@@ -83,6 +83,11 @@ the same way, so a much smaller effect isn't ruled out. Odlyzko's
 2,001,052-zero table, precise enough for the second hex digit, could settle
 that.
 
+> `PREREGISTRATION.md` was moved into this folder on 2026-12-16 when the
+> project was gathered into one repo. Its text is unchanged from commit
+> `48c2664`, where it was
+> [first published](https://github.com/juice699/urban-garbanzo/blob/48c2664/PREREGISTRATION.md).
+
 ## Bonus: Act IV at 100,000 zeros
 
 `spacings.py`, unchanged, on the first 100,000 zeros:
@@ -120,10 +125,12 @@ test on that file gives monobit 0.86, runs 0.20 and chi-square **0.017**, not
 the reported 0.28, 0.76 and 0.004. All 2,200 zeros together give chi-square
 0.076, not 0.07. Nothing else is affected: every command in pi-lab's "Reproduce
 everything" section still reproduces, and the 1,900-zero replication used only
-full-precision zeros. A note saying so sits at the top of the archived README.
+full-precision zeros. A note saying so sits at the top of
+[chapter 1's README](../01-pi-lab/README.md).
 
 ## Reproduce everything
 
+    cd 02-zeta-rerun                         # from the top of the repo
     python rs_coeffs.py > rs_coeffs.h        # Riemann–Siegel correction terms
     gcc -O2 -o rs_zeros rs_zeros.c -lm
     ./rs_zeros 1000 139700 32 > zeros_raw.txt    # ~100 s
@@ -146,10 +153,5 @@ beyond the standard library; the C needs only gcc and libm.
 - `zeta_hex_100k.txt`: the 684,600 hex digits tested in Act VI
 - `zeta_hex_200k.txt`: the 700,000 hex digits of the pre-registered test
 
-`randomness_tests.py` and `spacings.py` are copied unchanged from pi-lab.
-
-## About the name
-
-GitHub's random name generator picked "urban-garbanzo" for this repo and
-"shiny-octo-succotash" for the original. In a project about telling
-randomness from structure, we kept both.
+`randomness_tests.py` and `spacings.py` are copied unchanged from chapter 1
+([`../01-pi-lab/`](../01-pi-lab/)).
