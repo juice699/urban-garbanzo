@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you build on this, you may cite it as below. No permission or credit is required (CC0)."
+title: "pi-lab: structure and randomness in pi and the Riemann zeta zeros"
+type: software
+authors:
+  - family-names: Veritas
+    given-names: A.
+license: CC0-1.0
+repository-code: "https://github.com/juice699/urban-garbanzo"
+abstract: >-
+  A lifelong amateur investigation, in public and in the public domain, of
+  whether pi and the Riemann zeta zeros hide structure. Each chapter keeps its
+  own code and data, and every result rebuilds from this repository alone.
