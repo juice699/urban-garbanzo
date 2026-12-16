@@ -9,9 +9,12 @@ would have looked like here if it had been real.
 
 Usage:
     python digit_test.py data/zeta_zeros_1-100000.txt --out data/zeta_hex_100k.txt
+    python digit_test.py data/zeta_zeros_100001-200000.txt --first 100001 \
+        --out data/zeta_hex_200k.txt
 """
 
 import argparse
+import math
 import os
 import sys
 from decimal import Decimal
@@ -61,6 +64,14 @@ def main() -> None:
     for pos in range(a.digits):
         col = "".join(z[pos] for z in per_zero)
         print(f"  digit {pos + 1}: chi2 = {chi2_stat(col):6.2f}   p = {rt.chi_square_hex(col):.4f}")
+
+    # Pre-registered test 2 (PREREGISTRATION.md): the first two bits of the
+    # second hex digit differ exactly when {16*gamma} lies in [1/4, 3/4).
+    n = len(per_zero)
+    mid = sum(1 for z in per_zero if (int(z[1], 16) >> 3) != ((int(z[1], 16) >> 2) & 1))
+    zscore = (mid - n / 2) / (n / 4) ** 0.5
+    print(f"\n{{16*gamma}} in [1/4, 3/4): {mid} of {n} zeros = {mid / n:.4f}  "
+          f"(z = {zscore:+.2f}; one-sided p = {0.5 * math.erfc(zscore / 2 ** 0.5):.4f})")
 
     # If the original anomaly were a real property of the digits, its excess
     # over the null expectation (15) would grow in proportion to sample size.

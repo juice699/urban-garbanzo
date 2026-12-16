@@ -5,26 +5,31 @@ Check the zeros computed by rs_zeros, then write the 100,000-zero data file.
   2. Nothing missed: S(T) = N(T) - theta(T)/pi - 1 at every zero. Its long-run
      average is 0. A missed or doubled zero would shift every later value by
      -1 or +1, so the averages over blocks of 10,000 zeros would jump.
-  3. Numbering: zeros 99,998-100,002 against LMFDB, whose zeros (Platt's
-     computation) are accurate to 2.5e-31.
+  3. Numbering: zeros 99,998-100,002 and 199,998-200,002 against LMFDB,
+     whose zeros (Platt's computation) are accurate to 2.5e-31.
 
 Usage:
-    ./rs_zeros 1000 75100 32 > zeros_raw.txt
-    python verify_zeros.py data/zeta_zeros_1-2200.txt zeros_raw.txt \
-        --write data/zeta_zeros_1-100000.txt
+    ./rs_zeros 1000 139700 32 > zeros_raw.txt
+    python verify_zeros.py data/zeta_zeros_1-2200.txt zeros_raw.txt --write data
 """
 
 import argparse
 import math
 from decimal import Decimal
 
-# https://www.lmfdb.org/zeros/zeta/list?N=99998&limit=5 (retrieved 2026-12-16)
+# https://www.lmfdb.org/zeros/zeta/list?N=99998&limit=5 and ?N=199998&limit=5
+# (retrieved 2026-12-16)
 LMFDB = {
     99998: "74919.0751611207705301042570629883081",
     99999: "74920.2597932588914365498488575369451",
     100000: "74920.8274989941867938492009469183467",
     100001: "74921.9297939584143077464583248196660",
     100002: "74922.5941752009198740934269457476480",
+    199998: "139500.7324583663681243005592095860344",
+    199999: "139501.2211739661446417130113758479742",
+    200000: "139501.9690829795591104492636935494413",
+    200001: "139502.6435908417829848090640719253428",
+    200002: "139503.2465005789200835328096532388067",
 }
 
 
@@ -69,12 +74,14 @@ def main() -> None:
 
     if a.write:
         q = Decimal("1e-12")
-        with open(a.write, "w") as f:
-            for k in range(1, 100001):
-                g = ref[k - 1] if k <= len(ref) else zeros[k]
-                f.write(f"{k} {g.quantize(q)}\n")
-        print(f"wrote {a.write}: zeros 1-{len(ref)} from pi-lab, "
-              f"{len(ref) + 1}-100000 from rs_zeros, 12 decimals")
+        for lo, hi in [(1, 100000), (100001, 200000)]:
+            path = f"{a.write}/zeta_zeros_{lo}-{hi}.txt"
+            with open(path, "w") as f:
+                for k in range(lo, hi + 1):
+                    g = ref[k - 1] if k <= len(ref) else zeros[k]
+                    f.write(f"{k} {g.quantize(q)}\n")
+            print(f"wrote {path}")
+        print(f"(zeros 1-{len(ref)} from pi-lab's file, the rest from rs_zeros; 12 decimals)")
 
 
 if __name__ == "__main__":
