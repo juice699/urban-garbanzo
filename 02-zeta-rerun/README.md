@@ -87,6 +87,13 @@ that.
 > project was gathered into one repo. Its text is unchanged from commit
 > `48c2664`, where it was
 > [first published](https://github.com/juice699/urban-garbanzo/blob/48c2664/PREREGISTRATION.md).
+>
+> A commit's own date is whatever its author's clock said, so the evidence
+> is GitHub's record of when each push arrived. That record was saved on
+> 2026-12-16 from GitHub's repository activity API to
+> [provenance/github-activity-2026-12-16.json](provenance/github-activity-2026-12-16.json).
+> It shows the branch created at `48c2664` at 05:59:25 UTC, and the results
+> (`58c7991`) pushed at 06:04:26 UTC.
 
 ## Bonus: Act IV at 100,000 zeros
 
