@@ -31,18 +31,17 @@ pick it up without asking anyone.
 
 **Before you run anything:**
 - Each chapter's commands run from inside that chapter's folder. Start with
-  `cd 01-pi-lab` or `cd 02-zeta-rerun`. Run from the top of the repo, they
-  stop with "No such file or directory".
+  `cd 01-pi-lab`, `cd 02-zeta-rerun` or `cd 03-zeta-16gamma`. Run from the top
+  of the repo, they stop with "No such file or directory".
 - The scripts need **Python 3.9 or newer**, with nothing beyond its standard
-  library, plus gcc for chapter 2's C program. The commands say `python`. If
+  library, plus gcc for the C program in chapters 2 and 3. The commands say `python`. If
   your system doesn't have that, or if `python --version` reports 2.x, type
   `python3` instead.
-- Chapter 2 computes its zeros with 80-bit `long double` arithmetic. The
+- Chapters 2 and 3 compute their zeros with 80-bit `long double` arithmetic. The
   rebuild has only been checked on x86-64 Linux with gcc. Elsewhere,
   including Windows compilers, Apple Silicon and other ARM machines, the
-  numbers may come out slightly different. The computed zeros are already in
-  `02-zeta-rerun/data/`, so you can skip the rebuild: chapter 2's README says
-  where to start.
+  numbers may come out slightly different. The computed zeros are already in each
+  chapter's `data/` folder, so you can skip the rebuild: each README says how.
 - Chapter 2's rebuild overwrites files that are already committed:
   `rs_coeffs.h` and the files in `02-zeta-rerun/data/`. If it stops partway
   (for example, without a working `python` its first command leaves
@@ -50,15 +49,15 @@ pick it up without asking anyone.
   `git checkout -- .` inside `02-zeta-rerun` to restore the committed
   versions.
 - **Last checked 2026-12-16** on x86-64 Linux with Python 3.15.2, gcc 16.2.1
-  and glibc 2.44. Every command in both chapters reproduced the numbers in
-  its README, and chapter 2's rebuilt zeros matched the committed data byte
+  and glibc 2.44. Every command in chapters 1 and 2 reproduced the numbers
+  in its README, and chapter 2's rebuilt zeros matched the committed data byte
   for byte.
 
 | # | Question | Answer | Status | Folder | Permanent copy |
 |---|---|---|---|---|---|
 | 1 | Can pi's digits work as a cryptographic key? (Sept 2026, Acts I–V) | No. They look random but anyone can compute them. Along the way: a zeta-digit anomaly (p = 0.004 as reported; see erratum) died on fresh data, the zeros' spacing matches random-matrix theory, and the primes were rebuilt from 2,200 zeros. | Closed | [01-pi-lab](01-pi-lab/) | [10.5281/zenodo.25278000](https://doi.org/10.5281/zenodo.25278000) |
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
-| 3 | Is the faint {16γ} lean real? (Dec 2026) | Not known yet. The prediction was published before the test was run. | Open | [03-zeta-16gamma](03-zeta-16gamma/) | When it closes |
+| 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | Not yet |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
@@ -71,7 +70,7 @@ project took it.
 
 ## Where things stand
 
-*As of 2026-12-20.*
+*As of 2026-12-21.*
 
 **Known so far:**
 - No departure from randomness in the digits of the zeros has survived a
@@ -81,30 +80,20 @@ project took it.
   2,201–100,000.
 - The zeros' spacing follows the GUE curve of random-matrix theory, and the
   fit tightens with more zeros.
-- One faint lean remains. Write γ for a zero's height (its imaginary part)
-  and {16γ} for the fractional part of 16 × γ. The share of zeros with {16γ}
-  in [¼, ¾) was
-  50.67% for zeros 2,201–100,000, then 50.21% for zeros 100,001–200,000.
-  Both lean the same way, but the second isn't significant. A much smaller
-  real effect isn't ruled out. Chapter 2, Act VII has the details.
+- The faint lean chapter 2 left open is gone. Write γ for a zero's height (its
+  imaginary part) and {16γ} for the fractional part of 16 × γ. The share of
+  zeros with {16γ} in [¼, ¾) was 50.67% for zeros 2,201–100,000, then 50.21% for
+  zeros 100,001–200,000. For zeros 200,001–2,000,000 it was 49.99%. Any lean
+  still hiding there is very likely smaller than 0.05 points.
+- The zeros do lean at scales tied to the primes, by the amounts Landau's
+  formula of 1911 predicts. Chapter 3 uses that to show its test works.
 
-**Open threads.** The first is under way, and any of the others could be the
-next chapter:
-1. **Finish chapter 3: test the {16γ} lean at scale.** The prediction and the
-   pass mark are in
-   [03-zeta-16gamma/PREREGISTRATION.md](03-zeta-16gamma/PREREGISTRATION.md). If
-   that chapter still says the test has not been run, its README says how to run
-   it.
-   - Andrew Odlyzko's table of 2,001,052 zeros is an independent way to check
-     the result:
-     [https://www-users.cse.umn.edu/~odlyzko/zeta_tables/](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/).
-     It is his work, not part of this public-domain record. Download it, record
-     its checksum, and don't commit it.
-2. **Port the spectral (DFT) test from NIST SP 800-22.** `randomness_tests.py`
+**Open threads,** any of which could be the next chapter:
+1. **Port the spectral (DFT) test from NIST SP 800-22.** `randomness_tests.py`
    covers 3 of its 15 tests, and this is the natural next one.
-3. **Animate ψ(x) sharpening, zero by zero,** from a smooth ramp into the
+2. **Animate ψ(x) sharpening, zero by zero,** from a smooth ramp into the
    prime staircase. Chapter 1's `explicit_formula.py` already has the math.
-4. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
+3. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
    two of its inputs: its 36-digit zeros (computed with mpmath) with the hex
    digits taken from them, and its 50,000 hex digits of pi (a Machin-formula
    computation; `bbp.py` can spot-check any of them). Nothing here
