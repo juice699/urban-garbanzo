@@ -113,7 +113,7 @@ Fork this repository and keep going in your copy. There may be nobody left
 here to accept changes, and that's fine: a fork is a continuation.
 
 To keep the record trustworthy:
-- **Give each new chapter its own folder** (`03-short-name/`), with its own
+- **Give each new chapter its own folder** (`04-short-name/`), with its own
   code, its own data, and a README with a "Reproduce everything" section.
   Copy files from earlier chapters rather than sharing them, so later changes
   can never alter an old result.

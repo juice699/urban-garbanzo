@@ -78,7 +78,7 @@ are here to show what a real pattern looks like.
 ## The zeros
 
 `compute_zeros.py` ran chapter 2's `rs_zeros.c`, unchanged, on four cores of a
-laptop. It took 41 minutes. Before the test was run, `check_zeros.py` confirmed
+laptop. It took 42 minutes. Before the test was run, `check_zeros.py` confirmed
 three things:
 
 - **The count is exact.** There are 1,800,000 zeros between a point just after
