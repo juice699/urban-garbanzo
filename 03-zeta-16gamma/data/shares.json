@@ -1,0 +1,86 @@
+{
+ "first": 200001,
+ "last": 2000000,
+ "deviation": 0.0003726779962499649,
+ "numbers": [
+  {
+   "x": 2,
+   "kind": "prime",
+   "predicted": 0.5238326483682253,
+   "measured": 0.5238533333333333
+  },
+  {
+   "x": 3,
+   "kind": "prime",
+   "predicted": 0.5321348427943866,
+   "measured": 0.5321027777777778
+  },
+  {
+   "x": 4,
+   "kind": "power of a prime",
+   "predicted": 0.5179533951752133,
+   "measured": 0.5179688888888889
+  },
+  {
+   "x": 5,
+   "kind": "prime",
+   "predicted": 0.5378101841550884,
+   "measured": 0.5377483333333334
+  },
+  {
+   "x": 6,
+   "kind": "",
+   "predicted": 0.5,
+   "measured": 0.50007
+  },
+  {
+   "x": 7,
+   "kind": "prime",
+   "predicted": 0.5392829891627269,
+   "measured": 0.5393305555555555
+  },
+  {
+   "x": 8,
+   "kind": "power of a prime",
+   "predicted": 0.513159188599509,
+   "measured": 0.5131616666666666
+  },
+  {
+   "x": 9,
+   "kind": "power of a prime",
+   "predicted": 0.5197468060782388,
+   "measured": 0.5196644444444445
+  },
+  {
+   "x": 10,
+   "kind": "",
+   "predicted": 0.5,
+   "measured": 0.5000361111111111
+  },
+  {
+   "x": 11,
+   "kind": "prime",
+   "predicted": 0.5392281497992422,
+   "measured": 0.5394211111111111
+  },
+  {
+   "x": 12,
+   "kind": "",
+   "predicted": 0.5,
+   "measured": 0.49999333333333335
+  },
+  {
+   "x": 13,
+   "kind": "prime",
+   "predicted": 0.5387667199887564,
+   "measured": 0.5386394444444444
+  }
+ ],
+ "sixteen": {
+  "measured": 0.4998827777777778,
+  "z": -0.3145402288349457,
+  "largest_lean": 0.0004958330816089429
+ },
+ "control_ok": true,
+ "verdict": "did not replicate"
+}

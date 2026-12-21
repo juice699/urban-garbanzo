@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="527" viewBox="0 0 720 527" font-family="system-ui, sans-serif">
+<rect width="720" height="527" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">The zeros lean at primes and their powers</text>
+<text x="20.0" y="51.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal">Share of zeros 200,001 to 2,000,000 that land in the middle half at each number’s scale.</text>
+<rect x="20" y="66" width="14" height="10" rx="2" fill="#257de0"/>
+<text x="40.0" y="75.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">measured</text>
+<line x1="113.0" y1="63.0" x2="113.0" y2="79.0" stroke="#191919" stroke-width="2"/>
+<text x="121.0" y="75.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">predicted by Landau’s formula (1911)</text>
+<line x1="190.0" y1="114.0" x2="190.0" y2="487.0" stroke="#666666" stroke-width="1"/>
+<text x="190.0" y="107.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">50% (chance)</text>
+<line x1="305.0" y1="114.0" x2="305.0" y2="487.0" stroke="#dddddd" stroke-width="1"/>
+<text x="305.0" y="107.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">51%</text>
+<line x1="420.0" y1="114.0" x2="420.0" y2="487.0" stroke="#dddddd" stroke-width="1"/>
+<text x="420.0" y="107.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">52%</text>
+<line x1="535.0" y1="114.0" x2="535.0" y2="487.0" stroke="#dddddd" stroke-width="1"/>
+<text x="535.0" y="107.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">53%</text>
+<line x1="650.0" y1="114.0" x2="650.0" y2="487.0" stroke="#dddddd" stroke-width="1"/>
+<text x="650.0" y="107.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">54%</text>
+<text x="56.0" y="136.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">2</text>
+<text x="68.0" y="136.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">prime</text>
+<rect x="190.0" y="123.5" width="274.3" height="16" rx="3.0" fill="#257de0"/>
+<line x1="464.1" y1="120.5" x2="464.1" y2="142.5" stroke="#191919" stroke-width="2"/>
+<text x="472.3" y="136.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">52.4%</text>
+<text x="56.0" y="163.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">3</text>
+<text x="68.0" y="163.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">prime</text>
+<rect x="190.0" y="150.5" width="369.2" height="16" rx="3.0" fill="#257de0"/>
+<line x1="559.6" y1="147.5" x2="559.6" y2="169.5" stroke="#191919" stroke-width="2"/>
+<text x="567.6" y="163.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">53.2%</text>
+<text x="56.0" y="190.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">4</text>
+<text x="68.0" y="190.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">power of a prime</text>
+<rect x="190.0" y="177.5" width="206.6" height="16" rx="3.0" fill="#257de0"/>
+<line x1="396.5" y1="174.5" x2="396.5" y2="196.5" stroke="#191919" stroke-width="2"/>
+<text x="404.6" y="190.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">51.8%</text>
+<text x="56.0" y="217.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">5</text>
+<text x="68.0" y="217.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">prime</text>
+<rect x="190.0" y="204.5" width="434.1" height="16" rx="3.0" fill="#257de0"/>
+<line x1="624.8" y1="201.5" x2="624.8" y2="223.5" stroke="#191919" stroke-width="2"/>
+<text x="632.8" y="217.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">53.8%</text>
+<text x="56.0" y="244.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">6</text>
+<text x="68.0" y="244.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal"></text>
+<rect x="190.0" y="231.5" width="0.8" height="16" rx="0.4" fill="#257de0"/>
+<text x="198.8" y="244.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">50.0%</text>
+<text x="56.0" y="271.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">7</text>
+<text x="68.0" y="271.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">prime</text>
+<rect x="190.0" y="258.5" width="452.3" height="16" rx="3.0" fill="#257de0"/>
+<line x1="641.8" y1="255.5" x2="641.8" y2="277.5" stroke="#191919" stroke-width="2"/>
+<text x="650.3" y="271.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">53.9%</text>
+<text x="56.0" y="298.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">8</text>
+<text x="68.0" y="298.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">power of a prime</text>
+<rect x="190.0" y="285.5" width="151.4" height="16" rx="3.0" fill="#257de0"/>
+<line x1="341.3" y1="282.5" x2="341.3" y2="304.5" stroke="#191919" stroke-width="2"/>
+<text x="349.4" y="298.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">51.3%</text>
+<text x="56.0" y="325.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">9</text>
+<text x="68.0" y="325.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">power of a prime</text>
+<rect x="190.0" y="312.5" width="226.1" height="16" rx="3.0" fill="#257de0"/>
+<line x1="417.1" y1="309.5" x2="417.1" y2="331.5" stroke="#191919" stroke-width="2"/>
+<text x="425.1" y="325.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">52.0%</text>
+<text x="56.0" y="352.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">10</text>
+<text x="68.0" y="352.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal"></text>
+<rect x="190.0" y="339.5" width="0.4" height="16" rx="0.2" fill="#257de0"/>
+<text x="198.4" y="352.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">50.0%</text>
+<text x="56.0" y="379.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">11</text>
+<text x="68.0" y="379.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">prime</text>
+<rect x="190.0" y="366.5" width="453.3" height="16" rx="3.0" fill="#257de0"/>
+<line x1="641.1" y1="363.5" x2="641.1" y2="385.5" stroke="#191919" stroke-width="2"/>
+<text x="651.3" y="379.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">53.9%</text>
+<text x="56.0" y="406.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">12</text>
+<text x="68.0" y="406.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal"></text>
+<rect x="189.9" y="393.5" width="0.1" height="16" rx="0.0" fill="#257de0"/>
+<text x="198.0" y="406.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">50.0%</text>
+<text x="56.0" y="433.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">13</text>
+<text x="68.0" y="433.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">prime</text>
+<rect x="190.0" y="420.5" width="444.4" height="16" rx="3.0" fill="#257de0"/>
+<line x1="635.8" y1="417.5" x2="635.8" y2="439.5" stroke="#191919" stroke-width="2"/>
+<text x="643.8" y="433.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">53.9%</text>
+<line x1="20.0" y1="449.0" x2="700.0" y2="449.0" stroke="#dddddd" stroke-width="1"/>
+<text x="56.0" y="474.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold">{16γ}</text>
+<text x="68.0" y="474.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">the question</text>
+<rect x="188.7" y="461.5" width="1.3" height="16" rx="0.7" fill="#f47230"/>
+<text x="198.0" y="474.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">49.99%</text>
+<text x="20.0" y="513.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">Bars start at 50%, not at zero: they show the lean, not the whole share.</text>
+</svg>
