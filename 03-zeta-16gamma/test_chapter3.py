@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from decimal import Decimal
 
+import check_zeros
 import compute_zeros
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +61,44 @@ class ComputeZeros(unittest.TestCase):
     def test_too_few_zeros_is_an_error(self):
         with self.assertRaises(ValueError):
             compute_zeros.compute(self.LO, self.HI, len(self.want) + 1, 4, self.tmp.name, self.STRETCH)
+
+
+class CheckZeros(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.zeros = published("zeta_zeros_100001-200000.txt")
+
+    def test_good_zeros_pass(self):
+        check_zeros.check(self.zeros, 100_001)
+        averages = check_zeros.block_averages(self.zeros, 100_001)
+        self.assertEqual(len(averages), 10)
+        self.assertLess(max(map(abs, averages)), 0.01)
+
+    def test_missing_zero_fails(self):
+        with self.assertRaises(ValueError):
+            check_zeros.check(self.zeros[:50_000] + self.zeros[50_001:], 100_001)
+
+    def test_doubled_zero_fails(self):
+        z = self.zeros
+        for twin in (z[50_000], z[50_000] + Decimal("1e-12")):  # exact, and as a bad join would
+            with self.assertRaises(ValueError):
+                check_zeros.check(z[:50_001] + [twin] + z[50_001:], 100_001)
+
+    def test_missing_and_doubled_fails(self):  # the count is right, so only S(T) can tell
+        z = self.zeros
+        with self.assertRaises(ValueError):
+            check_zeros.check(z[:20_000] + z[20_001:80_000] + [z[80_000], z[80_000] + Decimal("1e-12")]
+                              + z[80_001:], 100_001)
+
+    def test_wrong_value_fails(self):
+        z = list(self.zeros)
+        z[-1] += Decimal("1e-7")  # zero 200,000 is one of LMFDB's reference zeros
+        with self.assertRaises(ValueError):
+            check_zeros.check(z, 100_001)
+
+    def test_no_reference_zero_fails(self):
+        with self.assertRaises(ValueError):
+            check_zeros.check(self.zeros[10_000:20_000], 110_001)
 
 
 if __name__ == "__main__":
