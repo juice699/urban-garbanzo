@@ -58,6 +58,7 @@ pick it up without asking anyone.
 |---|---|---|---|---|---|
 | 1 | Can pi's digits work as a cryptographic key? (Sept 2026, Acts I–V) | No. They look random but anyone can compute them. Along the way: a zeta-digit anomaly (p = 0.004 as reported; see erratum) died on fresh data, the zeros' spacing matches random-matrix theory, and the primes were rebuilt from 2,200 zeros. | Closed | [01-pi-lab](01-pi-lab/) | [10.5281/zenodo.25278000](https://doi.org/10.5281/zenodo.25278000) |
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
+| 3 | Is the faint {16γ} lean real? (Dec 2026) | Not known yet. The prediction was published before the test was run. | Open | [03-zeta-16gamma](03-zeta-16gamma/) | When it closes |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
@@ -70,7 +71,7 @@ project took it.
 
 ## Where things stand
 
-*As of 2026-12-16.*
+*As of 2026-12-20.*
 
 **Known so far:**
 - No departure from randomness in the digits of the zeros has survived a
@@ -87,13 +88,18 @@ project took it.
   Both lean the same way, but the second isn't significant. A much smaller
   real effect isn't ruled out. Chapter 2, Act VII has the details.
 
-**Open threads, any of which could be chapter 3:**
-1. **Test the {16γ} lean at scale.** Andrew Odlyzko publishes 2,001,052 zeros
-   precise enough for the second hex digit at
-   [https://www-users.cse.umn.edu/~odlyzko/zeta_tables/](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/).
-   - Commit your prediction and your pass/fail threshold before you look.
-   - That table is Odlyzko's work, not part of this public-domain record.
-     Download it, record its checksum, and don't commit it.
+**Open threads.** The first is under way, and any of the others could be the
+next chapter:
+1. **Finish chapter 3: test the {16γ} lean at scale.** The prediction and the
+   pass mark are in
+   [03-zeta-16gamma/PREREGISTRATION.md](03-zeta-16gamma/PREREGISTRATION.md). If
+   that chapter still says the test has not been run, its README says how to run
+   it.
+   - Andrew Odlyzko's table of 2,001,052 zeros is an independent way to check
+     the result:
+     [https://www-users.cse.umn.edu/~odlyzko/zeta_tables/](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/).
+     It is his work, not part of this public-domain record. Download it, record
+     its checksum, and don't commit it.
 2. **Port the spectral (DFT) test from NIST SP 800-22.** `randomness_tests.py`
    covers 3 of its 15 tests, and this is the natural next one.
 3. **Animate ψ(x) sharpening, zero by zero,** from a smooth ramp into the

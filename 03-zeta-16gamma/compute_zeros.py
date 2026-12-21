@@ -14,7 +14,7 @@ to a file.
     If it doesn't hold exactly 1,800,000 zeros, nothing is written.
 
 Usage:
-    python compute_zeros.py [--jobs 4]      # about half an hour on 4 cores
+    python compute_zeros.py [--jobs 4]      # about 40 minutes on a 4-core laptop
 """
 
 import argparse
