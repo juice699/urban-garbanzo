@@ -57,7 +57,7 @@ pick it up without asking anyone.
 |---|---|---|---|---|---|
 | 1 | Can pi's digits work as a cryptographic key? (Sept 2026, Acts I–V) | No. They look random but anyone can compute them. Along the way: a zeta-digit anomaly (p = 0.004 as reported; see erratum) died on fresh data, the zeros' spacing matches random-matrix theory, and the primes were rebuilt from 2,200 zeros. | Closed | [01-pi-lab](01-pi-lab/) | [10.5281/zenodo.25278000](https://doi.org/10.5281/zenodo.25278000) |
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
-| 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | Not yet |
+| 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | [10.5281/zenodo.25474307](https://doi.org/10.5281/zenodo.25474307) |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
