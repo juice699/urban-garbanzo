@@ -34,9 +34,9 @@ pick it up without asking anyone.
   `cd 01-pi-lab`, `cd 02-zeta-rerun` or `cd 03-zeta-16gamma`. Run from the top
   of the repo, they stop with "No such file or directory".
 - The scripts need **Python 3.9 or newer**, with nothing beyond its standard
-  library, plus gcc for the C program in chapters 2 and 3. The commands say `python`. If
-  your system doesn't have that, or if `python --version` reports 2.x, type
-  `python3` instead.
+  library, plus gcc for the C program in chapters 2 and 3. The commands say
+  `python`. If your system doesn't have that, or if `python --version` reports
+  2.x, type `python3` instead.
 - Chapters 2 and 3 compute their zeros with 80-bit `long double` arithmetic. The
   rebuild has only been checked on x86-64 Linux with gcc. Elsewhere,
   including Windows compilers, Apple Silicon and other ARM machines, the
@@ -48,10 +48,10 @@ pick it up without asking anyone.
   `rs_coeffs.h` empty), or if your machine produces different numbers, run
   `git checkout -- .` inside `02-zeta-rerun` to restore the committed
   versions.
-- **Last checked 2026-12-16** on x86-64 Linux with Python 3.15.2, gcc 16.2.1
-  and glibc 2.44. Every command in chapters 1 and 2 reproduced the numbers
-  in its README, and chapter 2's rebuilt zeros matched the committed data byte
-  for byte.
+- **Last checked 2026-12-21** on x86-64 Linux with Python 3.15.3, gcc 16.2.1
+  and glibc 2.44, from a fresh copy of this repository. Every command in all
+  three chapters reproduced the numbers in its README, and the zeros rebuilt in
+  chapters 2 and 3 matched the committed data byte for byte.
 
 | # | Question | Answer | Status | Folder | Permanent copy |
 |---|---|---|---|---|---|

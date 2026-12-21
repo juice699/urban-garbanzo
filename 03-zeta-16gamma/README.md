@@ -34,7 +34,8 @@ The predictions, the pass mark and what each outcome would mean were written in
 [PREREGISTRATION.md](PREREGISTRATION.md) and pushed to GitHub at 04:43:39 UTC on
 2026-12-21, as commit `56ee4b7`. The run started after that.
 [GitHub's own record of the push](provenance/github-activity-2026-12-21.json)
-is saved here, because a commit's date is only what its author's clock said.
+is saved here, because a commit's date is only what its author's clock said. It
+also shows the results arriving an hour later, at 05:44:05 UTC.
 
 ## What happened
 
