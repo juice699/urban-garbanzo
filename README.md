@@ -60,7 +60,7 @@ pick it up without asking anyone.
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
 | 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | [10.5281/zenodo.25474307](https://doi.org/10.5281/zenodo.25474307) |
 | 4 | Can you watch the primes appear from the zeros? (Dec 2026) | Yes. A web page adds the zeros one at a time, and the curve they make sharpens from a ramp into the prime staircase. With 2,200 zeros it misses by 0.016 on average, up to x = 30. | Open | [04-psi-clock](04-psi-clock/) | Not released yet |
-| 5 | Does NIST's spectral test find a pattern in the zeros' digits? (Dec 2026) | Only in the first bit, as predicted: it follows the zeros' even spacing (z = +40.88). The digits after the first pass (z = +0.91) on 1,800,000 new zeros. | Closed | [05-spectral-test](05-spectral-test/) | Not yet |
+| 5 | Does NIST's spectral test find a pattern in the zeros' digits? (Dec 2026) | Only in the first bit, as predicted: it follows the zeros' even spacing (z = +40.88). The digits after the first pass (z = +0.91) on 1,800,000 new zeros. | Closed | [05-spectral-test](05-spectral-test/) | [10.5281/zenodo.25557964](https://doi.org/10.5281/zenodo.25557964) |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
