@@ -100,7 +100,9 @@ repo):
     python stand_ins.py ../02-zeta-rerun/data    # the stand-in forecast, about a minute
 
 The data is already in `data/`, so you can skip the third line, which rebuilds
-the digits from chapter 3's zeros. The fourth line takes about 45 seconds. The
+the digits from chapter 3's zeros. The fourth line takes about 45 seconds.
+On 2026-12-23 these commands were run in a fresh copy of the repository, and
+the digits and `results.json` came out byte for byte the same. The
 scripts need Python 3.9 or newer, gcc, and nothing else.
 
 ## What's in this folder
