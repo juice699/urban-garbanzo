@@ -60,7 +60,7 @@ pick it up without asking anyone.
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
 | 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | [10.5281/zenodo.25474307](https://doi.org/10.5281/zenodo.25474307) |
 | 4 | Can you watch the primes appear from the zeros? (Dec 2026) | Yes. A web page adds the zeros one at a time, and the curve they make sharpens from a ramp into the prime staircase. With 2,200 zeros it misses by 0.016 on average, up to x = 30. | Open | [04-psi-clock](04-psi-clock/) | Not released yet |
-| 5 | Does NIST's spectral test find a pattern in the zeros' digits? (Dec 2026) | Not known yet. The prediction was published before the test was run. | Open | [05-spectral-test](05-spectral-test/) | When it closes |
+| 5 | Does NIST's spectral test find a pattern in the zeros' digits? (Dec 2026) | Only in the first bit, as predicted: it follows the zeros' even spacing (z = +40.88). The digits after the first pass (z = +0.91) on 1,800,000 new zeros. | Open | [05-spectral-test](05-spectral-test/) | Not released yet |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
@@ -76,9 +76,10 @@ project took it.
 *As of 2026-12-23.*
 
 **Known so far:**
-- No departure from randomness in the digits of the zeros has survived a
-  retest on fresh data, through the first 200,000 zeros. Two apparent
-  failures did not replicate: chi-square p = 0.004 on zeros 1–300 (as
+- Apart from the first bit (below), no departure from randomness in the digits
+  of the zeros has survived a retest on fresh data. Three of NIST's tests
+  covered the first 200,000 zeros, and its spectral test covered zeros
+  200,001–2,000,000. Two apparent failures did not replicate: chi-square p = 0.004 on zeros 1–300 (as
   reported in chapter 1; see its erratum), and runs p = 0.0098 on zeros
   2,201–100,000.
 - The zeros' spacing follows the GUE curve of random-matrix theory, and the
@@ -92,17 +93,16 @@ project took it.
   formula of 1911 predicts. Chapter 3 uses that to show its test works.
 - The first bit after the point does not behave like a coin. It says whether a
   zero's fractional part is below or above ½, and two zeros in a row share it
-  only 40.35% of the time for zeros 100,001–200,000, where chance gives 50%. It
-  follows from the zeros' even spacing, not from anything new in the digits.
-  Chapter 5 found it while trying out NIST's spectral test, and its
-  pre-registered test is under way.
+  only 40.35% of the time for zeros 100,001–200,000, and 34.76% for zeros
+  200,001–2,000,000, where chance gives 50%. It follows from the zeros' even
+  spacing, not from anything new in the digits. Chapter 5 found it while trying
+  out NIST's spectral test, predicted it, and confirmed it on the new zeros.
 
 **Open threads,** any of which could be the next chapter:
-1. **Finish chapter 5: NIST's spectral test on 1,800,000 zeros.** The
-   predictions are in
-   [05-spectral-test/PREREGISTRATION.md](05-spectral-test/PREREGISTRATION.md).
-   If that chapter still says the test has not been run, its README says how to
-   run it.
+1. **Explain the sign of chapter 5's first-bit score.** NIST's spectral test
+   gave the first bit a negative score on zeros up to 200,000 and a strongly
+   positive one higher up. No one has worked out why, and a good explanation
+   would predict where the sign turns over.
 2. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
    two of its inputs: its 36-digit zeros (computed with mpmath) with the hex
    digits taken from them, and its 50,000 hex digits of pi (a Machin-formula

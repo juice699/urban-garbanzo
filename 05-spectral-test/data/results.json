@@ -1,0 +1,47 @@
+{
+ "zeros": 1800000,
+ "yardstick": {
+  "mean_d": -0.004505280296168575,
+  "sd": 1.035983737495083
+ },
+ "streams": {
+  "all": {
+   "bits": 50400000,
+   "blocks": 3076,
+   "mean_d": -0.10973880865530482,
+   "z": -4.803589780431487,
+   "fails": true,
+   "blocks_below_1_percent": 37
+  },
+  "first_bits": {
+   "bits": 1800000,
+   "blocks": 109,
+   "mean_d": 4.078838107869584,
+   "z": 40.87953801949913,
+   "fails": true,
+   "blocks_below_1_percent": 86
+  },
+  "without_first_digit": {
+   "bits": 43200000,
+   "blocks": 2636,
+   "mean_d": 0.01666114360884462,
+   "z": 0.9124059374333672,
+   "fails": false,
+   "blocks_below_1_percent": 37
+  },
+  "control": {
+   "bits": 50397184,
+   "blocks": 3076,
+   "mean_d": 0.013835051571218934,
+   "z": 0.8371802419020183,
+   "fails": false,
+   "blocks_below_1_percent": 36
+  }
+ },
+ "same_first_bit": 0.3476213042340579,
+ "verdicts": {
+  "first_bits": true,
+  "without_first_digit": true,
+  "same_first_bit": true
+ }
+}
