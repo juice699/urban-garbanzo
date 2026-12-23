@@ -31,8 +31,9 @@ pick it up without asking anyone.
 
 **Before you run anything:**
 - Each chapter's commands run from inside that chapter's folder. Start with
-  `cd 01-pi-lab`, `cd 02-zeta-rerun` or `cd 03-zeta-16gamma`. Run from the top
-  of the repo, they stop with "No such file or directory".
+  `cd 01-pi-lab`, `cd 02-zeta-rerun`, `cd 03-zeta-16gamma` or
+  `cd 04-psi-clock`. Run from the top of the repo, they stop with "No such
+  file or directory".
 - The scripts need **Python 3.9 or newer**, with nothing beyond its standard
   library, plus gcc for the C program in chapters 2 and 3. The commands say
   `python`. If your system doesn't have that, or if `python --version` reports
@@ -49,8 +50,8 @@ pick it up without asking anyone.
   `git checkout -- .` inside `02-zeta-rerun` to restore the committed
   versions.
 - **Last checked 2026-12-21** on x86-64 Linux with Python 3.15.3, gcc 16.2.1
-  and glibc 2.44, from a fresh copy of this repository. Every command in all
-  three chapters reproduced the numbers in its README, and the zeros rebuilt in
+  and glibc 2.44, from a fresh copy of this repository. Every command in
+  chapters 1 to 3 reproduced the numbers in its README, and the zeros rebuilt in
   chapters 2 and 3 matched the committed data byte for byte.
 
 | # | Question | Answer | Status | Folder | Permanent copy |
@@ -58,6 +59,7 @@ pick it up without asking anyone.
 | 1 | Can pi's digits work as a cryptographic key? (Sept 2026, Acts I–V) | No. They look random but anyone can compute them. Along the way: a zeta-digit anomaly (p = 0.004 as reported; see erratum) died on fresh data, the zeros' spacing matches random-matrix theory, and the primes were rebuilt from 2,200 zeros. | Closed | [01-pi-lab](01-pi-lab/) | [10.5281/zenodo.25278000](https://doi.org/10.5281/zenodo.25278000) |
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
 | 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | [10.5281/zenodo.25474307](https://doi.org/10.5281/zenodo.25474307) |
+| 4 | Can you watch the primes appear from the zeros? (Dec 2026) | Yes. A web page adds the zeros one at a time, and the curve they make sharpens from a ramp into the prime staircase. With 2,200 zeros it misses by 0.016 on average, up to x = 30. | Open | [04-psi-clock](04-psi-clock/) | Not released yet |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
@@ -70,7 +72,7 @@ project took it.
 
 ## Where things stand
 
-*As of 2026-12-21.*
+*As of 2026-12-23.*
 
 **Known so far:**
 - No departure from randomness in the digits of the zeros has survived a
@@ -91,9 +93,7 @@ project took it.
 **Open threads,** any of which could be the next chapter:
 1. **Port the spectral (DFT) test from NIST SP 800-22.** `randomness_tests.py`
    covers 3 of its 15 tests, and this is the natural next one.
-2. **Animate ψ(x) sharpening, zero by zero,** from a smooth ramp into the
-   prime staircase. Chapter 1's `explicit_formula.py` already has the math.
-3. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
+2. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
    two of its inputs: its 36-digit zeros (computed with mpmath) with the hex
    digits taken from them, and its 50,000 hex digits of pi (a Machin-formula
    computation; `bbp.py` can spot-check any of them). Nothing here
@@ -113,7 +113,7 @@ Fork this repository and keep going in your copy. There may be nobody left
 here to accept changes, and that's fine: a fork is a continuation.
 
 To keep the record trustworthy:
-- **Give each new chapter its own folder** (`04-short-name/`), with its own
+- **Give each new chapter its own folder** (`05-short-name/`), with its own
   code, its own data, and a README with a "Reproduce everything" section.
   Copy files from earlier chapters rather than sharing them, so later changes
   can never alter an old result.
