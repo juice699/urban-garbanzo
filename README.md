@@ -31,11 +31,11 @@ pick it up without asking anyone.
 
 **Before you run anything:**
 - Each chapter's commands run from inside that chapter's folder. Start with
-  `cd 01-pi-lab`, `cd 02-zeta-rerun`, `cd 03-zeta-16gamma` or
-  `cd 04-psi-clock`. Run from the top of the repo, they stop with "No such
+  `cd 01-pi-lab`, `cd 02-zeta-rerun`, `cd 03-zeta-16gamma`,
+  `cd 04-psi-clock` or `cd 05-spectral-test`. Run from the top of the repo, they stop with "No such
   file or directory".
 - The scripts need **Python 3.9 or newer**, with nothing beyond its standard
-  library, plus gcc for the C program in chapters 2 and 3. The commands say
+  library, plus gcc for the C programs in chapters 2, 3 and 5. The commands say
   `python`. If your system doesn't have that, or if `python --version` reports
   2.x, type `python3` instead.
 - Chapters 2 and 3 compute their zeros with 80-bit `long double` arithmetic. The
@@ -60,6 +60,7 @@ pick it up without asking anyone.
 | 2 | Does the zeta-digit anomaly survive 197,800 more zeros? (Dec 2026, Acts VI–VII) | No: chi-square p = 0.25 on the first 97,800 new zeros, and 0.74 on the next 100,000. A second anomaly turned up, was pre-registered, and did not replicate. | Closed | [02-zeta-rerun](02-zeta-rerun/) | [10.5281/zenodo.25278082](https://doi.org/10.5281/zenodo.25278082) |
 | 3 | Is the faint {16γ} lean real? (Dec 2026) | No. On 1,800,000 new zeros the share is 49.99%, where chance gives 50%. The same test picks out the primes from 2 to 13, so it can see a real lean. | Closed | [03-zeta-16gamma](03-zeta-16gamma/) | [10.5281/zenodo.25474307](https://doi.org/10.5281/zenodo.25474307) |
 | 4 | Can you watch the primes appear from the zeros? (Dec 2026) | Yes. A web page adds the zeros one at a time, and the curve they make sharpens from a ramp into the prime staircase. With 2,200 zeros it misses by 0.016 on average, up to x = 30. | Open | [04-psi-clock](04-psi-clock/) | Not released yet |
+| 5 | Does NIST's spectral test find a pattern in the zeros' digits? (Dec 2026) | Not known yet. The prediction was published before the test was run. | Open | [05-spectral-test](05-spectral-test/) | When it closes |
 
 All chapters, as one citable record:
 [10.5281/zenodo.25277999](https://doi.org/10.5281/zenodo.25277999).
@@ -89,10 +90,19 @@ project took it.
   still hiding there is very likely smaller than 0.05 points.
 - The zeros do lean at scales tied to the primes, by the amounts Landau's
   formula of 1911 predicts. Chapter 3 uses that to show its test works.
+- The first bit after the point does not behave like a coin. It says whether a
+  zero's fractional part is below or above ½, and two zeros in a row share it
+  only 40.35% of the time for zeros 100,001–200,000, where chance gives 50%. It
+  follows from the zeros' even spacing, not from anything new in the digits.
+  Chapter 5 found it while trying out NIST's spectral test, and its
+  pre-registered test is under way.
 
 **Open threads,** any of which could be the next chapter:
-1. **Port the spectral (DFT) test from NIST SP 800-22.** `randomness_tests.py`
-   covers 3 of its 15 tests, and this is the natural next one.
+1. **Finish chapter 5: NIST's spectral test on 1,800,000 zeros.** The
+   predictions are in
+   [05-spectral-test/PREREGISTRATION.md](05-spectral-test/PREREGISTRATION.md).
+   If that chapter still says the test has not been run, its README says how to
+   run it.
 2. **Close the known gaps.** Chapter 1 doesn't include the scripts that made
    two of its inputs: its 36-digit zeros (computed with mpmath) with the hex
    digits taken from them, and its 50,000 hex digits of pi (a Machin-formula

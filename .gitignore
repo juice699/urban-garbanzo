@@ -1,3 +1,4 @@
 rs_zeros
 zeros_raw*.txt
 __pycache__/
+/05-spectral-test/dft
