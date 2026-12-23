@@ -1,10 +1,13 @@
 # Chapter 4: the ψ(x) clock
 
 **A page you can open in any modern browser and watch the primes appear, one
-zeta zero at a time.** Open [clock.html](clock.html) from your own copy of this folder. (On
-GitHub, the link shows the page's code. Use "Download raw file" there, then open
-the file you saved.) It is one file. It loads nothing and works without a
-network.
+zeta zero at a time.** It is online at
+[psi-clock.vercel.app](https://psi-clock.vercel.app).
+
+That address may not last as long as this record, so the page is also here.
+Open [clock.html](clock.html) from your own copy of this folder. (On GitHub,
+the link shows the page's code. Use "Download raw file" there, then open the
+file you saved.) It is one file. It loads nothing and works without a network.
 
 ![Four plots of the same gray staircase with a blue curve. With 1 zero the curve is a gentle ramp, with 10 it ripples, with 100 it has clear steps, and with 2,200 it follows the staircase.](stills.svg)
 
